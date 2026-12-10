@@ -5,13 +5,16 @@
 package tg.enp.dad.boutique.ws.resources;
 
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import java.util.List;
 import tg.enp.dad.boutique.ProduitAchete;
 import tg.enp.dad.boutique.service.ProduitAcheterService;
 
@@ -42,11 +45,40 @@ public class ProduitAcheterResource {
                 .build();
     }
     
-    @Path("/idProduit")
+    @Path("/{idProduit}/{idAchat}")
     @GET
-    @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
     @Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
-    public Response trouver(@PathParam("idProduit") long idProduit){
-        ProduitAchete produitAchete = this.service.trouver(idProduit, idProduit);
+    public Response trouver(@PathParam("idProduit") long idProduit, @PathParam("idAchat") long idAchat){
+        ProduitAchete produitAchete = this.service.trouver(idProduit, idAchat);
+        if(produitAchete == null){
+            return Response
+                    .status(Response.Status.NOT_FOUND)
+                    .build();
+        }else{
+            return Response
+                .ok()
+                .build();
+        }
+        
+    }
+    
+    @PUT
+    @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+    public void modifier(ProduitAchete produitAchete){
+        this.service.modifier(produitAchete);
+    }
+    
+    @Path("/{idProduit}/{idAchat}")
+    @DELETE
+    @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+    public void supprimer(@PathParam("idProduit") long idProduit, @PathParam("idAchat") long idAchat){
+        this.service.supprimer(idProduit, idAchat);
+    }
+    
+    @Path("/lister")
+    @GET
+    @Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+    public List<ProduitAchete> lister(){
+        return this.service.lister();
     }
 }
