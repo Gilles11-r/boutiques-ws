@@ -28,7 +28,7 @@ public class ProduitResource {
     private ProduitService service = ProduitService.getInstance();
     
     @POST
-    @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+    @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response ajouter(Produit p) {
         this.service.ajouter(p);
         return Response.ok()
@@ -36,7 +36,7 @@ public class ProduitResource {
     }
     
     @PUT
-    @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+    @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public void modifier(Produit p) {
         this.service.modifier(p);
     }
@@ -49,7 +49,7 @@ public class ProduitResource {
     
     @Path("/{id}")
     @GET
-    @Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+    @Produces({MediaType.APPLICATION_XML , MediaType.APPLICATION_JSON})
     public Response trouver(@PathParam("id") Long id) {
         Produit p = this.service.trouver(id);
         if(p == null){
@@ -58,7 +58,7 @@ public class ProduitResource {
         }
          return Response.ok()
                  .entity(p)
-                 .type(MediaType.APPLICATION_JSON)
+                 .type(MediaType.APPLICATION_XML)
                  .build();
     }
     
