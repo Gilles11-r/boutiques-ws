@@ -58,7 +58,6 @@ public class ProduitResource {
         }
          return Response.ok()
                  .entity(p)
-                 .type(MediaType.APPLICATION_XML)
                  .build();
     }
     

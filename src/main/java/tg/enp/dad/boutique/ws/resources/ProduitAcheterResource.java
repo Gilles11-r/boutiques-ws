@@ -27,6 +27,7 @@ public class ProduitAcheterResource {
     
     private ProduitAcheterService service = ProduitAcheterService.getInstance();
     
+    @Path("/creer")
     @POST
     @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
     public Response creerProduitAcheter(@PathParam("idProduit") long idProduit, @PathParam("idAchat") long idAchat, @PathParam("remise") double remise){
@@ -37,11 +38,12 @@ public class ProduitAcheterResource {
     }
     
     @POST
-    @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
     public Response ajouter(ProduitAchete produitAchete){
         this.service.ajouter(produitAchete);
         return Response
-                .ok()
+                .status(Response.Status.CREATED)
                 .build();
     }
     
@@ -56,7 +58,7 @@ public class ProduitAcheterResource {
                     .build();
         }else{
             return Response
-                .ok()
+                .ok(produitAchete)
                 .build();
         }
         
